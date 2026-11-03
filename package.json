@@ -1,0 +1,14 @@
+{
+  "name": "lami-fotbalova-skola",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Vojtova fotbalova akademie pro 2. a 3. tridu",
+  "scripts": {
+    "test": "node --test tests/progress.test.cjs tests/curriculum.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}

@@ -1,24 +1,45 @@
 const MODES = [
+  { id: "math", title: "Matematika", mark: "+", note: "Čísla, příklady a úlohy" },
+  { id: "numbers", title: "Čísla a řady", mark: "#", note: "Rozklad a porovnávání" },
   { id: "addition", title: "Sčítání", mark: "+", note: "Rychlé góly s plusy" },
   { id: "subtraction", title: "Odečítání", mark: "-", note: "Přesné střely s minusy" },
-  { id: "multiplication", title: "Násobilka", mark: "x", note: "Trénink malé násobilky" },
+  { id: "multiplication", title: "Násobení a dělení", mark: "x", note: "Násobilka a dělení" },
   { id: "wordProblems", title: "Slovní úlohy", mark: "📝", note: "Krátké příběhy z tréninku" },
   { id: "geometry", title: "Geometrie", mark: "△", note: "Tvary, jednotky a čas" },
   { id: "english", title: "Angličtina", mark: "EN", note: "Slovíčka pro 2. a 3. třídu" },
   { id: "czech", title: "Český jazyk", mark: "ČJ", note: "Slova, slabiky a i/y" },
   { id: "science", title: "Prvouka", mark: "?", note: "Svět kolem nás" },
+  { id: "music", title: "Hudební výchova", mark: "♪", note: "Rytmus, tóny a nástroje" },
+  { id: "art", title: "Výtvarná výchova", mark: "VV", note: "Barvy, tvary a tvoření" },
+  { id: "sport", title: "Tělesná výchova", mark: "TV", note: "Pohyb a fair play" },
+  { id: "crafts", title: "Pracovní činnosti", mark: "PČ", note: "Materiály, postupy a výrobky" },
+  { id: "digital", title: "Digitální dílna", mark: "PC", note: "Dobrovolné objevování" },
   { id: "mix", title: "Mix", mark: "*", note: "Všechno dohromady" }
 ];
 
+const SUBJECTS = [
+  { id: "math", icon: "calculator", title: "Matematika", modes: ["numbers", "addition", "subtraction", "multiplication", "wordProblems", "geometry"], color: "#197a55" },
+  { id: "czech", icon: "book-open", title: "Čeština", modes: ["czech"], color: "#bc485c" },
+  { id: "english", icon: "messages-square", title: "Angličtina", modes: ["english"], color: "#2469aa" },
+  { id: "science", icon: "sprout", title: "Prvouka", modes: ["science"], color: "#678236" },
+  { id: "music", icon: "music", title: "Hudební výchova", modes: ["music"], color: "#9051a0" },
+  { id: "art", icon: "palette", title: "Výtvarná výchova", modes: ["art"], color: "#b86d16" },
+  { id: "sport", icon: "footprints", title: "Tělesná výchova", modes: ["sport"], color: "#337d94" },
+  { id: "crafts", icon: "scissors", title: "Pracovní činnosti", modes: ["crafts"], color: "#946444" },
+  { id: "digital", icon: "monitor", title: "Digitální dílna", modes: ["digital"], color: "#54699a" },
+  { id: "mix", icon: "shuffle", title: "Mix předmětů", modes: [], color: "#766133" }
+];
+
 const DIFFICULTIES = [
-  { id: "easy", title: "Lehká", note: "2. třída, malé kroky" },
-  { id: "medium", title: "Střední", note: "Přechod do 3. třídy" },
-  { id: "hard", title: "Těžší", note: "Výzva pro 3. třídu" }
+  { id: "easy", title: "Rozcvička", note: "Menší čísla" },
+  { id: "medium", title: "Trénink", note: "Běžné příklady" },
+  { id: "hard", title: "Výzva", note: "Větší čísla a více kroků" }
 ];
 
 const MATCH_LENGTHS = [5, 7, 10];
 
 const SKILLS = [
+  { id: "numbers", title: "Čísla a řady", mode: "numbers" },
   { id: "addition", title: "Sčítání", mode: "addition" },
   { id: "subtraction", title: "Odečítání", mode: "subtraction" },
   { id: "multiplication", title: "Násobilka a dělení", mode: "multiplication" },
@@ -26,7 +47,8 @@ const SKILLS = [
   { id: "geometry", title: "Geometrie a jednotky", mode: "geometry" },
   { id: "english", title: "Angličtina", mode: "english" },
   { id: "czech", title: "Český jazyk", mode: "czech" },
-  { id: "science", title: "Prvouka", mode: "science" }
+  { id: "science", title: "Prvouka", mode: "science" },
+  ...["music", "art", "sport", "crafts", "digital"].map((id) => ({ id, mode: id, title: SUBJECTS.find((s) => s.id === id).title }))
 ];
 
 const DEFAULT_SHIRT_ID = "academy-shirt";
@@ -48,7 +70,10 @@ const KEEPERS = [
 const CELEBRATIONS = [
   { id: "jump", name: "Výskok radosti", note: "Lami vyskočí a zvedne ruce.", minGoals: 0 },
   { id: "spin", name: "Otočka po gólu", note: "Oslava pro přesné střely.", minGoals: 10 },
-  { id: "slide", name: "Skluz po trávě", note: "Finálová oslava před tribunou.", minGoals: 25 }
+  { id: "slide", name: "Skluz po trávě", note: "Finálová oslava před tribunou.", minGoals: 25 },
+  { id: "airplane", name: "Letadlo", note: "Lami roztáhne ruce a letí!", academyGoals: 40 },
+  { id: "dance", name: "Vítězný taneček", note: "Taneční krok pro tribunu.", academyGoals: 100 },
+  { id: "salute", name: "Pozdrav kapitána", note: "Ruka k čelu a úsměv fanouškům.", academyGoals: 200 }
 ];
 
 const REWARDS = [
@@ -69,6 +94,37 @@ const REWARDS = [
 
 const SHIRTS = [DEFAULT_SHIRT, ...REWARDS.filter((reward) => reward.type === "shirt")];
 
+const ACADEMY_SHIRTS = [
+  ["mint", "Mátový blesk", ["#80dfc0", "#fff", "#194a3c"], 8],
+  ["sun", "Sluneční kapitán", ["#f4cd45", "#fff", "#225b87"], 18],
+  ["cherry", "Třešňová raketa", ["#b83d65", "#fff", "#1b3545"], 30],
+  ["ocean", "Oceánský střelec", ["#168baf", "#ade4ed", "#fff"], 45],
+  ["forest", "Strážce lesa", ["#176743", "#c7e58b", "#fff"], 65],
+  ["silver", "Stříbrná hvězda", ["#d6dee7", "#fff", "#445978"], 90],
+  ["coral", "Korálové křídlo", ["#ee7766", "#fff", "#174f5f"], 120],
+  ["violet", "Fialový kouzelník", ["#8156a9", "#ebd6ef", "#fff"], 155],
+  ["emerald", "Smaragdový šampion", ["#148970", "#fff", "#edc64c"], 195],
+  ["legend", "Dres legendy", ["#292b34", "#f4d266", "#fff"], 240]
+];
+for (const [id, name, colors, target] of ACADEMY_SHIRTS) {
+  const reward = { id: `academy-shirt-${id}`, type: "shirt", name, colors, metric: "stars", target,
+    text: `${target} hvězd v nové akademii.`, check: (p) => p.academy.stars >= target };
+  REWARDS.push(reward);
+  SHIRTS.push(reward);
+}
+for (const target of [10, 25, 50, 100, 175, 275, 400, 600]) {
+  REWARDS.push({ id: `academy-goals-${target}`, type: "trophy", name: `Střelec ${target}`, metric: "goals", target,
+    text: `${target} gólů v nové akademii.`, check: (p) => p.academy.goals >= target });
+}
+for (const target of [5, 15, 30, 60, 100]) {
+  REWARDS.push({ id: `academy-matches-${target}`, type: "trophy", name: `Pohár za ${target} tréninků`, metric: "matches", target,
+    text: `${target} dokončených zápasů v nové akademii.`, check: (p) => p.academy.matches >= target });
+}
+REWARDS.push({ id: "academy-explorer", type: "trophy", name: "Všestranný kapitán", metric: "subjects", target: 8,
+  text: "Vyzkoušej osm různých předmětů.", check: (p) => p.academy.subjects.length >= 8 });
+for (const target of [5, 15, 30]) REWARDS.push({ id: `academy-active-${target}`, type: "trophy", name: `Tvůrce ${target}`, metric: "activities", target,
+  text: `${target} úkolů mimo obrazovku.`, check: (p) => p.academy.activities >= target });
+
 const LEVELS = [
   { level: 1, name: "Nováček v akademii", xp: 0 },
   { level: 2, name: "Rychlý střelec", xp: 350 },
@@ -81,8 +137,17 @@ const STADIUMS = [
   { name: "Školní hřiště", stars: 0, note: "První tréninky a radost ze hry." },
   { name: "Městský stadion", stars: 5, note: "Fanoušci už znají Vojtovo jméno." },
   { name: "Slunečný stadion", stars: 12, note: "Větší tribuny a jasnější světla." },
-  { name: "Velké finále", stars: 22, note: "Finálová aréna pro kapitána." }
+  { name: "Velké finále", stars: 22, note: "Finálová aréna pro kapitána." },
+  { name: "Lesní aréna", academyStars: 15, note: "Zelené tribuny mezi korunami stromů.", theme: "forest" },
+  { name: "Pobřežní stadion", academyStars: 40, note: "Modré tribuny a čerstvý vítr.", theme: "coast" },
+  { name: "Večerní derby", academyStars: 80, note: "Zápas pod rozzářenými reflektory.", theme: "night" },
+  { name: "Aréna šampionů", academyStars: 140, note: "Zlaté tribuny pro vytrvalé hráče.", theme: "champion" },
+  { name: "Vojtův stadion", academyStars: 220, note: "Celá tribuna fandí kapitánovi Vojtovi.", theme: "vojta" }
 ];
+
+for (let level = 6; level <= 25; level++) LEVELS.push({ level,
+  name: ["Opora týmu", "Tvůrce hry", "Hvězda akademie", "Mistr přihrávek", "Legenda stadionu"][Math.floor((level - 6) / 4)],
+  xp: 2400 + 600 * (level - 5) + 180 * (level - 5) ** 2 });
 
 const WORDS = [
   ["dog", "pes", "animals", "easy"], ["cat", "kočka", "animals", "easy"], ["bird", "pták", "animals", "easy"],
@@ -232,11 +297,14 @@ const CZECH_QUESTIONS = [
 const state = {
   screen: "start",
   playerName: "Vojta",
-  mode: "addition",
-  difficulty: "easy",
+  mode: "math",
+  grade: 3,
+  topic: "all",
+  difficulty: "medium",
   matchLength: 5,
   focusSkill: null,
   specialMode: null,
+  challengeKey: null,
   selectedKeeper: "kuba",
   selectedCelebration: "jump",
   currentRound: 0,
@@ -245,6 +313,7 @@ const state = {
   selectedAnswer: null,
   isLocked: false,
   shot: "",
+  phase: "ready",
   score: 0,
   goals: 0,
   correct: 0,
@@ -258,44 +327,27 @@ const state = {
   commentary: "Lami si rovná míč na značku.",
   progress: loadProgress()
 };
+state.grade = state.progress.grade;
+let shotAnimation = null;
+let shotTimer = null;
+let storageWarning = false;
+let notice = "";
 
 function q(category, difficulty, question, options, correctAnswer, explanation) {
   return { category, difficulty, question, options, correctAnswer, explanation };
 }
 
 function loadProgress() {
-  const fallback = {
-    xp: 0,
-    totalStars: 0,
-    totalGoals: 0,
-    bestStreak: 0,
-    englishMatches: 0,
-    czechMatches: 0,
-    rewards: [],
-    selectedShirt: DEFAULT_SHIRT_ID,
-    selectedCelebration: "jump",
-    dailyChallenge: null,
-    weeklyCup: { week: currentWeekKey(), completed: 0 },
-    championships: {},
-    skills: {}
-  };
-  try {
-    const saved = JSON.parse(localStorage.getItem("lami-progress"));
-    return {
-      ...fallback,
-      ...saved,
-      skills: { ...fallback.skills, ...(saved?.skills || {}) }
-    };
-  } catch {
-    return fallback;
-  }
+  return window.LamiStorage.load();
 }
 
 function saveProgress() {
-  localStorage.setItem("lami-progress", JSON.stringify(state.progress));
+  storageWarning = !window.LamiStorage.save(state.progress);
+  return !storageWarning;
 }
 
 function render() {
+  document.documentElement.classList.toggle("calm-motion", state.progress.settings.reducedMotion);
   const app = document.querySelector("#app");
   if (state.screen === "start") app.innerHTML = startScreen();
   if (state.screen === "setup") app.innerHTML = setupScreen();
@@ -303,7 +355,18 @@ function render() {
   if (state.screen === "end") app.innerHTML = endScreen();
   if (state.screen === "trophies") app.innerHTML = trophiesScreen();
   if (state.screen === "championships") app.innerHTML = championshipsScreen();
+  if (state.screen === "curriculum") app.innerHTML = curriculumScreen();
+  if (state.screen === "history") app.innerHTML = historyScreen();
+  if (window.lucide) window.lucide.createIcons();
   bindEvents();
+}
+
+function icon(name) {
+  return `<i data-lucide="${name}" aria-hidden="true"></i>`;
+}
+
+function gradeSelector() {
+  return `<div class="grade-switch" role="group" aria-label="Ročník">${[2, 3].map((grade) => `<button data-grade="${grade}" aria-pressed="${state.grade === grade}" class="${state.grade === grade ? "active" : ""}">${grade}. třída${grade === 2 ? " · opakování" : ""}</button>`).join("")}</div>`;
 }
 
 function shell(content, actions = "") {
@@ -314,16 +377,21 @@ function shell(content, actions = "") {
         <div class="brand">
           <div class="brand-mark">L</div>
           <div>
-            <h1>Lamiho Fotbalová Škola</h1>
-            <p>Level ${level.level}: ${level.name}</p>
+            <h1>Lamiho fotbalová škola</h1>
+            <p>Úroveň ${level.level} · ${level.name}</p>
           </div>
         </div>
         <div class="score-row">
-          <span class="score-pill">Góly celkem: ${state.progress.totalGoals}</span>
-          <span class="score-pill">Hvězdy: ${state.progress.totalStars}</span>
+          <span class="score-pill" title="Všechny získané góly">${icon("goal")} ${state.progress.totalGoals}<small>gólů</small></span>
+          <span class="score-pill" title="Všechny získané hvězdy">${icon("star")} ${state.progress.totalStars}<small>hvězd</small></span>
         </div>
         ${actions}
       </header>
+      <nav class="main-nav" aria-label="Hlavní nabídka">
+        ${[["home", "house", "Hřiště", "start"], ["setup", "circle-play", "Trénink", "setup"], ["curriculum", "book-open", "Učivo", "curriculum"], ["trophies", "trophy", "Odměny", "trophies"], ["history", "chart-no-axes-combined", "Pokrok", "history"]].map(([action, name, label, screen]) => `<button data-action="${action}" ${state.screen === screen ? 'aria-current="page"' : ""}>${icon(name)}<span>${label}</span></button>`).join("")}
+      </nav>
+      ${storageWarning ? `<p class="storage-notice" role="alert">Prohlížeč teď nemůže uložit postup. V přehledu Pokrok si stáhni zálohu.</p>` : ""}
+      ${notice ? `<p class="notice" role="status">${escapeHtml(notice)}</p>` : ""}
       ${content}
     </section>
   `;
@@ -331,72 +399,41 @@ function shell(content, actions = "") {
 
 function startScreen() {
   return shell(`
-    <section class="hero">
-      <div class="hero-copy">
-        <h2>Ahoj Vojto, jde se na bránu!</h2>
-        <p>Lami, kouzelný křídelník, dneska trénuje počítání, češtinu, angličtinu a prvouku. Každá otázka je jedna střela.</p>
-        <div class="hero-actions">
-          <button class="primary-button" data-action="setup">Hrát zápas</button>
-          <button class="ghost-button" data-action="weakness">Procvičit slabiny</button>
-          <button class="ghost-button" data-action="daily">Denní výzva</button>
-          <button class="ghost-button" data-action="championships">Mistrovství</button>
-          <button class="ghost-button" data-action="trophies">Moje trofeje</button>
-        </div>
-      </div>
+    <section class="welcome-row"><div><p class="eyebrow">VOJTOVA AKADEMIE</p><h2>Ahoj Vojto, jde se na bránu!</h2></div>${gradeSelector()}</section>
+    <section class="academy-stage">
       ${fieldMarkup()}
+      <div class="stage-caption"><span>${icon("map-pin")} ${currentStadium().name}</span><button class="primary-button" data-action="setup">${icon("circle-play")} Hrát zápas</button></div>
     </section>
-    <section class="panel">
-      <h2>Album dovedností</h2>
-      <div class="skill-grid">
-        ${SKILLS.map(skillCard).join("")}
-      </div>
-    </section>
-    <section class="panel">
-      <h2>Dnešní výzva</h2>
-      ${dailyChallengeCard()}
-    </section>
+    ${state.progress.activeMatch ? `<section class="resume-band"><div><strong>Rozehraný zápas</strong><p class="mini">${state.progress.activeMatch.grade}. třída · ${modeTitle(state.progress.activeMatch.mode)} · střela ${state.progress.activeMatch.currentRound + 1} z ${state.progress.activeMatch.matchLength}</p></div><button class="primary-button" data-action="resume">${icon("play")} Pokračovat</button></section>` : ""}
+    <div class="home-tracks"><section><h2>Další do sbírky</h2>${nextRewardMarkup()}</section><section><h2>Dnešní trénink</h2>${dailyChallengeCard()}</section></div>
+    <section class="section-band"><div class="section-heading"><h2>Vyber si předmět</h2><button class="text-button" data-action="curriculum">Všechna témata ${icon("arrow-right")}</button></div><div class="subject-grid">${subjectButtons()}</div></section>
+    <div class="home-tools"><button class="ghost-button" data-action="weakness">${icon("target")} Ještě procvičit</button><button class="ghost-button" data-action="championships">${icon("medal")} Mistrovství témat</button></div>
   `);
 }
 
+function subjectButtons() {
+  return SUBJECTS.map((subject) => `<button class="subject-button ${state.mode === subject.id ? "selected" : ""}" data-subject="${subject.id}" style="--subject:${subject.color}" aria-pressed="${state.mode === subject.id}"><span class="subject-icon">${icon(subject.icon)}</span><span><strong>${subject.title}</strong><small>${subject.id === "digital" ? "Navíc pro zvídavé" : `${topicsFor(subject.id).length} témat`}</small></span>${icon("chevron-right")}</button>`).join("");
+}
+
+function topicsFor(mode = state.mode, grade = state.grade) {
+  const modes = SUBJECTS.find((subject) => subject.id === mode)?.modes || [mode];
+  return window.LamiCurriculum.topics.filter((topic) => topic.grade === grade && (mode === "mix" ? topic.mode !== "digital" : modes.includes(topic.mode)));
+}
+
 function setupScreen() {
+  const topic = window.LamiCurriculum.topics.find((t) => t.id === state.topic);
+  const availableCount = topic?.capacity || topic?.questions?.length;
+  const hasMath = state.mode === "mix" || state.mode === "math" || SUBJECTS[0].modes.includes(state.mode);
   return shell(`
-    <section class="panel">
-      <h2>Vyber trénink</h2>
-      <div class="select-grid">
-        ${MODES.map((mode) => `
-          <button class="choice-button ${state.mode === mode.id ? "selected" : ""}" data-mode="${mode.id}">
-            <strong>${mode.mark} ${mode.title}</strong>
-            <span>${mode.note}</span>
-          </button>
-        `).join("")}
-      </div>
+    <section class="welcome-row"><div><p class="eyebrow">ROZCVIČKA PŘED ZÁPASEM</p><h2>Co dnes potrénujeme?</h2></div>${gradeSelector()}</section>
+    <section class="section-band"><div class="mobile-subject-select"><label for="subject-choice">Předmět</label><select id="subject-choice">${SUBJECTS.map((subject) => `<option value="${subject.id}" ${subject.id === state.mode || subject.modes.includes(state.mode) ? "selected" : ""}>${subject.title}</option>`).join("")}</select></div><div class="subject-grid setup-subject-grid">${subjectButtons()}</div></section>
+    <section class="training-settings">
+      <div><label for="topic-choice">Téma tréninku</label><select id="topic-choice"><option value="all">${state.mode === "mix" ? "Všechny předměty" : "Všechna témata předmětu"}</option>${topicsFor().map((topic) => `<option value="${topic.id}" ${state.topic === topic.id ? "selected" : ""}>${topic.title}</option>`).join("")}</select>
+      ${hasMath ? `<h3>Počítání</h3><div class="chips" role="group" aria-label="Náročnost početních příkladů">${DIFFICULTIES.map((d) => `<button class="chip ${state.difficulty === d.id ? "active" : ""}" data-difficulty="${d.id}" aria-pressed="${state.difficulty === d.id}">${d.title}</button>`).join("")}</div>` : ""}
+      <h3>Délka zápasu</h3><div class="chips" role="group" aria-label="Počet střel">${MATCH_LENGTHS.filter((length) => !availableCount || length <= availableCount).map((length) => `<button class="chip ${state.matchLength === length ? "active" : ""}" data-length="${length}" aria-pressed="${state.matchLength === length}">${length} střel</button>`).join("")}</div>${availableCount ? `<p class="mini">V tématu je ${availableCount} různých otázek.</p>` : ""}</div>
+      <div><h3>Soupeř v bráně</h3><div class="keeper-options">${KEEPERS.map(keeperCard).join("")}</div></div>
     </section>
-    <section class="panel">
-      <h2>Soupeř v bráně</h2>
-      <div class="select-grid">
-        ${KEEPERS.map(keeperCard).join("")}
-      </div>
-    </section>
-    <section class="panel">
-      <h2>Obtížnost</h2>
-      <div class="select-grid">
-        ${DIFFICULTIES.map((difficulty) => `
-          <button class="choice-button ${state.difficulty === difficulty.id ? "selected" : ""}" data-difficulty="${difficulty.id}">
-            <strong>${difficulty.title}</strong>
-            <span>${difficulty.note}</span>
-          </button>
-        `).join("")}
-      </div>
-      <div class="chips">
-        ${MATCH_LENGTHS.map((length) => `
-          <button class="chip ${state.matchLength === length ? "active" : ""}" data-length="${length}">${length} střel</button>
-        `).join("")}
-      </div>
-      <div class="hero-actions" style="margin-top:16px">
-        <button class="primary-button" data-action="start">Začít zápas</button>
-        <button class="ghost-button" data-action="home">Zpět</button>
-      </div>
-    </section>
+    <div class="start-match-band"><span>${state.grade}. třída · ${modeTitle(state.mode)}</span><button class="primary-button" data-action="start">${icon("play")} Začít zápas</button></div>
   `);
 }
 
@@ -407,18 +444,19 @@ function matchScreen() {
     <section class="match-layout">
       ${fieldMarkup(state.shot)}
       <aside class="panel question-panel">
-        <div class="commentary">${state.commentary}</div>
+        <div class="commentary">${escapeHtml(state.commentary)}</div>
         <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
         <p class="round-label">Střela ${state.currentRound + 1} z ${state.matchLength} • ${categoryTitle} • ${currentKeeper().name}</p>
-        <h2 class="question">${state.question.question}</h2>
+        <p class="topic-label">${state.grade}. třída · ${escapeHtml(state.question.topicTitle || categoryTitle)}</p>
+        ${questionSupport(state.question)}
+        <div class="question-heading"><h2 class="question" tabindex="-1">${escapeHtml(state.question.question)}</h2>${state.question.speak ? `<button class="icon-button" data-action="speak" title="Poslechnout anglicky" aria-label="Poslechnout anglicky">${icon("volume-2")}</button>` : ""}</div>
         <div class="answers">
           ${state.question.options.map((option) => answerButton(option)).join("")}
         </div>
-        ${state.feedback ? feedbackMarkup() : ""}
+        <div class="feedback-slot" aria-live="polite">${state.feedback && state.phase !== "shooting" ? feedbackMarkup() : state.phase === "shooting" ? `<p class="shot-label">Lami střílí…</p>` : ""}</div>
         <div class="match-actions">
-          ${state.feedback ? `<button class="primary-button" data-action="next">Další střela</button>` : ""}
-          <button class="ghost-button" data-action="setup">Změnit oblast</button>
-          <button class="ghost-button" data-action="home">Domů</button>
+          ${state.feedback && state.phase !== "shooting" ? `<button class="primary-button" data-action="next">${state.currentRound + 1 === state.matchLength ? "Výsledek zápasu" : "Další střela"} ${icon("arrow-right")}</button>` : ""}
+          <button class="text-button" data-action="home">${icon("pause")} Přerušit</button>
         </div>
       </aside>
     </section>
@@ -427,14 +465,22 @@ function matchScreen() {
       <span class="score-pill">Skóre: ${state.score}</span>
       <span class="score-pill">Góly: ${state.goals}</span>
       <span class="score-pill">Série: ${state.streak}</span>
-      <button class="ghost-button top-action" data-action="home">Domů</button>
+      <button class="icon-button" data-action="home" title="Domů · zápas se uloží" aria-label="Domů, uložit rozehraný zápas">${icon("house")}</button>
     </div>
   `);
 }
 
+function questionSupport(question) {
+  let result = question.passage ? `<p class="reading-passage">${escapeHtml(question.passage)}</p>` : "";
+  if (question.numberLine) result += `<div class="number-line" aria-label="Číselná osa">${question.numberLine.map((value) => `<span>${escapeHtml(value)}</span>`).join("")}</div>`;
+  if (question.column) result += `<div class="column-sum" aria-label="Příklad pod sebou"><span>${escapeHtml(question.column.a)}</span><span>${escapeHtml(question.column.operator)} ${escapeHtml(question.column.b)}</span><span>?</span></div>`;
+  if (question.table) result += `<table class="question-table"><thead><tr>${question.table.headers.map((v) => `<th>${escapeHtml(v)}</th>`).join("")}</tr></thead><tbody>${question.table.rows.map((row) => `<tr>${row.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return result;
+}
+
 function fieldMarkup(shot = "") {
   const streakClass = state.streak >= 3 ? " hot-crowd" : "";
-  const fieldClass = shot ? `field ${shot}${streakClass}` : `field${streakClass}`;
+  const fieldClass = `field stadium-${currentStadium().theme || "day"} ${shot}${streakClass}`;
   return `
     <div class="${fieldClass}" aria-hidden="true">
       <div class="stadium-roof"></div>
@@ -443,11 +489,11 @@ function fieldMarkup(shot = "") {
       <div class="stadium-ribbon">
         <span>LAMI</span>
         <span>VOJTO</span>
-        <span>TRÉNINK</span>
-        <span>GÓLY</span>
+        <span>AKADEMIE</span>
+        <span>${state.screen === "match" ? `${state.goals} GÓLŮ` : "JDEME NA TO!"}</span>
       </div>
       <div class="stands">
-        ${Array.from({ length: 36 }, (_, index) => `<span style="--i:${index}"></span>`).join("")}
+        ${Array.from({ length: 72 }, (_, index) => `<span class="fan" style="--i:${index};--skin:${["#c18b62", "#f0c5a2", "#805238", "#e0b08b"][index % 4]}"><b></b><i></i></span>`).join("")}
       </div>
       <div class="flags">
         ${Array.from({ length: 7 }, (_, index) => `<span style="--i:${index}"></span>`).join("")}
@@ -458,12 +504,12 @@ function fieldMarkup(shot = "") {
         <span>ENGLISH</span>
         <span>PRVOUKA</span>
       </div>
-      <div class="goal"></div>
+      <div class="goal"><div class="goal-net"></div></div>
       <div class="score-flash">${shot === "goal-shot" ? "GÓL!" : shot === "save-shot" ? "CHYCENO" : ""}</div>
-      <div class="keeper keeper-${currentKeeper().id}"></div>
-      <div class="player celebration-${currentCelebration().id}" style="${playerShirtStyle()}"><div class="arms"></div><div class="legs"></div></div>
-      <div class="flight-path"><span></span><span></span><span></span></div>
-      <div class="ball ${shot}"><span></span></div>
+      <div class="keeper keeper-${currentKeeper().id}"><span class="keeper-arm left"></span><span class="keeper-arm right"></span><span class="keeper-legs"></span></div>
+      <div class="player-wrap"><div class="player celebration-${currentCelebration().id}" style="${playerShirtStyle()}"><div class="face"></div><div class="shirt-number">11</div><div class="arms"></div><div class="legs"></div></div></div>
+      <div class="ball-shadow"></div><img class="ball" src="assets/football.svg" alt="" />
+      <div class="pitch-mark"></div>
       <div class="confetti">
         ${Array.from({ length: 18 }, (_, index) => `<span style="--i:${index}"></span>`).join("")}
       </div>
@@ -472,16 +518,17 @@ function fieldMarkup(shot = "") {
 }
 
 function answerButton(option) {
-  const answerClass = state.feedback && sameAnswer(option, state.question.correctAnswer) ? "correct" :
-    state.feedback && sameAnswer(option, state.selectedAnswer) ? "wrong" : "";
-  return `<button class="answer-button ${answerClass}" data-answer="${escapeAttr(option)}" ${state.isLocked ? "disabled" : ""}>${option}</button>`;
+  const resolved = state.phase === "resolved";
+  const answerClass = resolved && sameAnswer(option, state.question.correctAnswer) ? "correct" :
+    resolved && sameAnswer(option, state.selectedAnswer) ? "wrong" : "";
+  return `<button class="answer-button ${answerClass}" data-answer="${escapeAttr(option)}" ${state.isLocked ? "disabled" : ""}>${escapeHtml(option)}${answerClass === "correct" ? icon("check") : ""}</button>`;
 }
 
 function feedbackMarkup() {
   return `
     <div class="feedback ${state.feedback.type}">
-      <h3>${state.feedback.title}</h3>
-      <div>${state.feedback.message}</div>
+      <h3>${escapeHtml(state.feedback.title)}</h3>
+      <div>${escapeHtml(state.feedback.message)}</div>
     </div>
   `;
 }
@@ -489,17 +536,16 @@ function feedbackMarkup() {
 function endScreen() {
   return shell(`
     <section class="panel">
-      <h2>Skvělý zápas, Vojto!</h2>
+      <p class="eyebrow">${state.grade}. TŘÍDA · ${modeTitle(state.mode).toLocaleUpperCase("cs")}</p><h2>Skvělý zápas, Vojto!</h2>
       <div class="stars">${"★".repeat(state.stars)}${"☆".repeat(3 - state.stars)}</div>
       <p><strong>${state.goals} gólů z ${state.matchLength}</strong>, nejlepší série ${state.bestStreak}, skóre ${state.score}.</p>
       <p>${endMessage()}</p>
       ${specialResultMarkup()}
       <h3>Dovednosti po zápase</h3>
-      <div class="skill-grid compact">
-        ${SKILLS.map(skillCard).join("")}
-      </div>
+      <div class="skill-grid compact">${SKILLS.filter((skill) => state.questions.some((question) => question.category === skill.mode)).map(skillCard).join("")}</div>
+      ${matchActivityMarkup()}
       ${state.newRewards.length ? `<h3>Nová odměna</h3><div class="trophy-grid">${state.newRewards.map((reward) => rewardCard(reward)).join("")}</div>` : ""}
-      <div class="hero-actions" style="margin-top:16px">
+      <p class="break-note">Hotovo. Dej si chvilku pauzu, Vojto.</p><div class="hero-actions" style="margin-top:16px">
         <button class="primary-button" data-action="setup">Hrát znovu</button>
         <button class="ghost-button" data-action="weakness">Procvičit slabiny</button>
         <button class="ghost-button" data-action="championships">Mistrovství</button>
@@ -512,11 +558,11 @@ function endScreen() {
 
 function trophiesScreen() {
   return shell(`
+    <section class="welcome-row"><div><p class="eyebrow">VOJTOVA SBÍRKA</p><h2>Odměny za poctivý trénink</h2><p class="mini">${state.progress.rewards.length} získaných odměn · nová akademie: ${state.progress.academy.goals} gólů a ${state.progress.academy.stars} hvězd</p></div></section>
     <section class="panel">
       <h2>Vojtovy trofeje</h2>
-      <p class="mini">Dresy jsou originální herní styly inspirované fotbalovou atmosférou, bez klubových log, erbů a sponzorů.</p>
       <div class="trophy-grid">
-        ${REWARDS.map((reward) => rewardCard(reward, !state.progress.rewards.includes(reward.id))).join("")}
+        ${REWARDS.filter((reward) => reward.type !== "shirt").map((reward) => rewardCard(reward, !state.progress.rewards.includes(reward.id))).join("")}
       </div>
     </section>
     <section class="panel">
@@ -535,12 +581,12 @@ function trophiesScreen() {
       <h2>Mapa stadionů</h2>
       <div class="stadiums">
         ${STADIUMS.map((stadium, index) => {
-          const unlocked = state.progress.totalStars >= stadium.stars;
+          const unlocked = isStadiumUnlocked(stadium);
           const active = index === currentStadiumIndex();
-          return `<div class="stadium ${unlocked ? "current" : ""} ${active ? "active-stadium" : ""}">
-            <span>${stadium.name}<small>${stadium.note}</small></span>
-            <span>${unlocked ? active ? "Aktuální" : "Odemčeno" : `${stadium.stars} hvězd`}</span>
-          </div>`;
+          return `<button class="stadium ${unlocked ? "current" : ""} ${active ? "active-stadium" : ""}" data-stadium="${index}" ${unlocked ? "" : "disabled"} aria-pressed="${active}">
+            ${icon("map-pin")}<span>${stadium.name}<small>${stadium.note}</small></span>
+            <span>${unlocked ? active ? "Hraješ tady" : "Vybrat" : stadium.academyStars ? `${stadium.academyStars} hvězd nové akademie` : `${stadium.stars} hvězd`}</span>
+          </button>`;
         }).join("")}
       </div>
       <div class="hero-actions" style="margin-top:16px">
@@ -554,11 +600,12 @@ function trophiesScreen() {
 function championshipsScreen() {
   return shell(`
     <section class="panel">
-      <h2>Mistrovství témat</h2>
+      <div class="section-heading"><h2>Mistrovství témat</h2>${gradeSelector()}</div>
       <p class="mini">Mini turnaj má 5 střel. Stačí hrát krátce a v klidu.</p>
       <div class="select-grid">
         ${SKILLS.map(championshipCard).join("")}
       </div>
+      ${legacyProgressMarkup("championships")}
       <div class="hero-actions" style="margin-top:16px">
         <button class="ghost-button" data-action="home">Domů</button>
       </div>
@@ -568,9 +615,9 @@ function championshipsScreen() {
 
 function rewardCard(reward, locked = false) {
   return `<div class="trophy ${locked ? "locked" : ""}">
-    ${reward.type === "shirt" ? shirtMarkup(reward, locked) : `<div class="trophy-icon">${locked ? "?" : "★"}</div>`}
-    <strong>${locked ? "Zamčeno" : reward.name}</strong>
-    <p class="mini">${locked ? "Trénuj dál a odemkne se." : reward.text}</p>
+    ${reward.type === "shirt" ? shirtMarkup(reward, locked) : `<div class="trophy-icon">${icon(locked ? "lock-keyhole" : "trophy")}</div>`}
+    <strong>${reward.name}</strong>
+    <p class="mini">${reward.text}</p>${reward.metric && locked ? rewardProgressMarkup(reward) : ""}
   </div>`;
 }
 
@@ -584,8 +631,8 @@ function shirtCard(shirt) {
   const selected = state.progress.selectedShirt === shirt.id;
   return `<button class="trophy shirt-card ${!unlocked ? "locked" : ""} ${selected ? "selected-shirt" : ""}" data-shirt="${shirt.id}" ${!unlocked ? "disabled" : ""}>
     ${shirtMarkup(shirt, !unlocked)}
-    <strong>${unlocked ? shirt.name : "Zamčeno"}</strong>
-    <p class="mini">${unlocked ? selected ? "Lami ho má právě na sobě." : "Klikni a Lami si ho oblékne." : shirt.text}</p>
+    <strong>${shirt.name}</strong>
+    <p class="mini">${unlocked ? selected ? "Právě oblečený" : "Obléknout" : shirt.text}</p>${!unlocked && shirt.metric ? rewardProgressMarkup(shirt) : ""}
   </button>`;
 }
 
@@ -593,9 +640,9 @@ function celebrationCard(celebration) {
   const unlocked = isCelebrationUnlocked(celebration);
   const selected = state.progress.selectedCelebration === celebration.id;
   return `<button class="trophy celebration-card ${!unlocked ? "locked" : ""} ${selected ? "selected-shirt" : ""}" data-celebration="${celebration.id}" ${!unlocked ? "disabled" : ""}>
-    <div class="trophy-icon">${unlocked ? "★" : "?"}</div>
-    <strong>${unlocked ? celebration.name : "Zamčeno"}</strong>
-    <p class="mini">${unlocked ? selected ? "Lami ji právě slaví." : celebration.note : `${celebration.minGoals} gólů k odemčení.`}</p>
+    <div class="trophy-icon">${icon(unlocked ? "party-popper" : "lock-keyhole")}</div>
+    <strong>${celebration.name}</strong>
+    <p class="mini">${unlocked ? selected ? "Vybraná oslava" : celebration.note : celebration.academyGoals ? `${celebration.academyGoals} gólů nové akademie` : `${celebration.minGoals} gólů k odemčení.`}</p>
   </button>`;
 }
 
@@ -609,7 +656,7 @@ function keeperCard(keeper) {
 }
 
 function championshipCard(skill) {
-  const record = state.progress.championships[skill.id] || { bestStars: 0, played: 0 };
+  const record = state.progress.championships[`${state.grade}:${skill.id}`] || { bestStars: 0, played: 0 };
   return `<button class="choice-button" data-championship="${skill.id}">
     <strong>${skill.title}</strong>
     <span>Nejlepší: ${record.bestStars}/3 hvězdy • hráno ${record.played || 0}x</span>
@@ -635,7 +682,131 @@ function skillCard(skill) {
   </div>`;
 }
 
+function rewardValue(reward) {
+  const value = state.progress.academy[reward.metric];
+  return Array.isArray(value) ? value.length : value || 0;
+}
+
+function rewardProgressMarkup(reward) {
+  const value = Math.min(reward.target, rewardValue(reward));
+  return `<div class="reward-progress"><progress value="${value}" max="${reward.target}" aria-label="${escapeAttr(reward.name)}"></progress><span>${value} / ${reward.target}</span></div>`;
+}
+
+function nextRewardMarkup() {
+  const next = REWARDS.filter((reward) => reward.metric && !state.progress.rewards.includes(reward.id))
+    .sort((a, b) => (rewardValue(b) / b.target) - (rewardValue(a) / a.target))[0];
+  if (!next) return `<div class="next-reward">${icon("trophy")}<div><strong>Celá sbírka je tvoje!</strong><p class="mini">Teď můžeš objevovat další témata.</p></div></div>`;
+  return `<div class="next-reward">${next.type === "shirt" ? shirtMarkup(next) : `<span class="reward-symbol">${icon("trophy")}</span>`}<div><strong>${next.name}</strong><p class="mini">${next.text}</p>${rewardProgressMarkup(next)}</div></div>`;
+}
+
+function curriculumScreen() {
+  const subjects = SUBJECTS.filter((subject) => subject.id !== "mix");
+  return shell(`<section class="welcome-row"><div><p class="eyebrow">TRÉNINKOVÝ PLÁN</p><h2>Každé téma je nové hřiště</h2></div>${gradeSelector()}</section>
+    <section class="section-band"><div class="curriculum-tabs" role="group" aria-label="Předmět">${subjects.map((s) => `<button class="chip ${state.mode === s.id ? "active" : ""}" data-curriculum-subject="${s.id}" aria-pressed="${state.mode === s.id}">${icon(s.icon)}${s.title}</button>`).join("")}</div>
+    <div class="topic-grid">${topicsFor(state.mode === "mix" ? "math" : state.mode).map((topic) => {
+      const stats = state.progress.topicStats[topic.id] || { correct: 0, total: 0 };
+      const percent = stats.total ? Math.round(stats.correct / stats.total * 100) : 0;
+      return `<article class="topic-item"><div><p class="eyebrow">${modeTitle(topic.mode)}${topic.extra ? " · NAVÍC" : ""}</p><h3>${escapeHtml(topic.title)}</h3><p class="mini">${stats.total ? `${stats.correct} / ${stats.total} správně · ${percent} %` : "První trénink tě čeká"}</p></div><div class="topic-actions"><button class="icon-button" data-train-topic="${topic.id}" title="Procvičit: ${escapeAttr(topic.title)}" aria-label="Procvičit: ${escapeAttr(topic.title)}">${icon("play")}</button>${topic.activity ? `<button class="icon-button" data-open-activity="${topic.id}" title="Úkol mimo obrazovku" aria-label="Úkol mimo obrazovku: ${escapeAttr(topic.title)}">${icon("hand")}</button>` : ""}</div></article>`;
+    }).join("")}</div></section><details class="source-notes"><summary>Podklady pro rodiče</summary><p>Vycházíme ze ŠVP ZŠ a MŠ Bílovec, Komenského (zveřejněná verze 2024). Některé výstupy škola sdružuje za 1.–3. ročník. Pořadí témat se může v jednotlivých třídách lišit. Digitální dílna a témata označená „navíc“ jsou dobrovolné rozšíření.</p><p>Praktické dovednosti se procvičují také úkoly na papíře, pohybem a rozhovorem. Kvíz sám neověřuje psaní, zpěv ani sportovní výkon.</p><a href="https://www.zsbkom.cz/dokumenty-skoly?action=detail&id=55" target="_blank" rel="noopener">Školní vzdělávací program školy</a></details>`);
+}
+
+function activityMarkup(topic) {
+  const key = `${currentDateKey()}:${topic.id}`;
+  const done = Boolean(state.progress.activityLog[key]);
+  return `<div class="activity-task"><span class="activity-icon">${icon("hand")}</span><div><p class="eyebrow">MIMO OBRAZOVKU</p><h3>${escapeHtml(topic.activity.title)}</h3><p>${escapeHtml(topic.activity.text)}</p><button class="ghost-button" data-complete-activity="${topic.id}" ${done ? "disabled" : ""}>${icon(done ? "check" : "circle-check")}${done ? "Dnes vyzkoušeno" : "Vyzkoušel jsem"}</button></div></div>`;
+}
+
+function matchActivityMarkup() {
+  const topic = state.questions.map((question) => window.LamiCurriculum.topics.find((t) => t.id === question.topic)).find((t) => t?.activity);
+  return topic ? activityMarkup(topic) : "";
+}
+
+function historyScreen() {
+  const history = [...state.progress.history].reverse();
+  const next = LEVELS.find((level) => level.xp > state.progress.xp);
+  return shell(`<section class="welcome-row"><div><p class="eyebrow">KAŽDÝ TRÉNINK SE POČÍTÁ</p><h2>Vojtův pokrok</h2></div>${gradeSelector()}</section>
+    <section class="level-band">${icon("medal")}<div><strong>Úroveň ${getLevel().level} · ${getLevel().name}</strong><p class="mini">${state.progress.xp} XP${next ? ` · další úroveň za ${next.xp - state.progress.xp} XP` : " · nejvyšší úroveň dosažena"}</p>${next ? `<progress max="${next.xp - getLevel().xp}" value="${state.progress.xp - getLevel().xp}" aria-label="Postup na další úroveň"></progress>` : ""}</div></section>
+    <section class="section-band"><h2>${state.grade}. třída · přehled dovedností</h2><div class="skill-grid">${SKILLS.map(skillCard).join("")}</div>${legacyProgressMarkup("skills")}</section>
+    <section class="section-band"><h2>Poslední zápasy</h2>${history.length ? `<div class="match-history">${history.slice(0, 30).map((match) => `<div class="history-row"><span class="history-icon">${icon("goal")}</span><div><strong>${escapeHtml(match.topicTitle || modeTitle(match.mode))}</strong><p class="mini">${new Date(match.date).toLocaleDateString("cs-CZ")} · ${match.grade}. třída · ${match.goals} / ${match.length} gólů</p></div><span class="history-stars" aria-label="${match.stars} hvězdy">${"★".repeat(match.stars)}${"☆".repeat(3 - match.stars)}</span></div>`).join("")}</div>` : `<p class="empty-state">Nové zápasy se objeví tady. Dosavadní góly, hvězdy a odměny máš stále ve své sbírce.</p>`}</section>
+    <details class="parent-settings"><summary>Nastavení a záloha pro rodiče</summary><div class="settings-content"><label><input type="checkbox" data-setting="sound" ${state.progress.settings.sound ? "checked" : ""} /> Zvuk po střele</label><label><input type="checkbox" data-setting="reducedMotion" ${state.progress.settings.reducedMotion ? "checked" : ""} /> Klidnější animace</label><div class="hero-actions"><button class="ghost-button" data-action="export">${icon("download")} Stáhnout zálohu</button><button class="ghost-button" data-action="import">${icon("upload")} Načíst zálohu</button><input id="backup-file" type="file" accept="application/json,.json" hidden /></div><p class="mini">Postup zůstává v tomto prohlížeči. Záloha umožní přenos na jiné zařízení. Načtení spojí získané výsledky a odměny; nic se neodečítá.</p><p class="mini">Historie obsahuje až 100 posledních zápasů od této aktualizace. Staré souhrnné výsledky zůstaly zachované.</p></div></details>`);
+}
+
+function legacyProgressMarkup(kind) {
+  const entries = Object.entries(state.progress[kind]).filter(([id]) => !id.includes(":"));
+  if (!entries.length) return "";
+  return `<details class="legacy-progress"><summary>${kind === "skills" ? "Souhrnné dovednosti včetně starších tréninků" : "Dosavadní mistrovství před aktualizací"}</summary><p class="mini">Společné výsledky bez rozlišení ročníku.</p><div class="legacy-grid">${entries.map(([id, stats]) => `<div><strong>${escapeHtml(skillById(id).title)}</strong><p class="mini">${kind === "skills" ? `${Number(stats.correct) || 0} / ${Number(stats.total) || 0} správně` : `${Number(stats.bestStars) || 0} / 3 hvězdy · hráno ${Number(stats.played) || 0}×`}</p></div>`).join("")}</div></details>`;
+}
+
 function bindEvents() {
+  document.querySelector("#subject-choice")?.addEventListener("change", (event) => {
+    state.mode = event.target.value;
+    state.topic = "all";
+    render();
+  });
+  document.querySelectorAll("[data-grade]").forEach((button) => button.addEventListener("click", () => {
+    state.grade = Number(button.dataset.grade);
+    state.progress.grade = state.grade;
+    state.topic = "all";
+    saveProgress();
+    render();
+  }));
+  document.querySelectorAll("[data-subject], [data-curriculum-subject]").forEach((button) => button.addEventListener("click", () => {
+    state.mode = button.dataset.subject || button.dataset.curriculumSubject;
+    state.topic = "all";
+    if (state.screen === "start") state.screen = "setup";
+    render();
+  }));
+  document.querySelector("#topic-choice")?.addEventListener("change", (event) => {
+    state.topic = event.target.value;
+    const topic = window.LamiCurriculum.topics.find((t) => t.id === state.topic);
+    const capacity = topic?.capacity || topic?.questions?.length;
+    if (capacity && state.matchLength > capacity) state.matchLength = 5;
+    render();
+  });
+  document.querySelectorAll("[data-train-topic]").forEach((button) => button.addEventListener("click", () => {
+    const topic = window.LamiCurriculum.topics.find((t) => t.id === button.dataset.trainTopic);
+    state.mode = topic.mode;
+    state.topic = topic.id;
+    state.grade = topic.grade;
+    state.matchLength = 5;
+    state.specialMode = null;
+    state.focusSkill = null;
+    startGame();
+  }));
+  document.querySelectorAll("[data-open-activity]").forEach((button) => button.addEventListener("click", () => {
+    const topic = window.LamiCurriculum.topics.find((t) => t.id === button.dataset.openActivity);
+    const dialog = document.createElement("dialog");
+    dialog.className = "activity-dialog";
+    dialog.innerHTML = `<button class="icon-button dialog-close" title="Zavřít" aria-label="Zavřít">${icon("x")}</button>${activityMarkup(topic)}`;
+    document.body.append(dialog);
+    window.lucide?.createIcons();
+    dialog.querySelector(".dialog-close").onclick = () => dialog.close();
+    dialog.querySelector("[data-complete-activity]").onclick = () => { completeActivity(topic.id); dialog.close(); };
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    dialog.showModal();
+  }));
+  document.querySelectorAll("[data-complete-activity]").forEach((button) => button.addEventListener("click", () => completeActivity(button.dataset.completeActivity)));
+  document.querySelectorAll("[data-stadium]").forEach((button) => button.addEventListener("click", () => {
+    state.progress.selectedStadium = Number(button.dataset.stadium);
+    saveProgress(); render();
+  }));
+  document.querySelectorAll("[data-setting]").forEach((input) => input.addEventListener("change", () => {
+    state.progress.settings[input.dataset.setting] = input.checked;
+    saveProgress();
+    document.documentElement.classList.toggle("calm-motion", state.progress.settings.reducedMotion);
+  }));
+  document.querySelector("#backup-file")?.addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error("Soubor je příliš velký.");
+      state.progress = window.LamiStorage.merge(state.progress, window.LamiStorage.parseBackup(await file.text()));
+      state.grade = state.progress.grade;
+      saveProgress();
+      notice = "Záloha načtena. Získané výsledky a odměny jsou spojené.";
+    } catch (error) { notice = `Zálohu se nepodařilo načíst: ${error.message}`; }
+    render();
+  });
   document.querySelectorAll("[data-action]").forEach((button) => {
     button.addEventListener("click", () => handleAction(button.dataset.action));
   });
@@ -686,6 +857,15 @@ function bindEvents() {
 }
 
 function handleAction(action) {
+  notice = "";
+  if (["home", "setup", "curriculum", "trophies", "history", "championships"].includes(action)) {
+    if (state.screen === "match") {
+      if (state.phase === "shooting") state.phase = "resolved";
+      checkpointMatch();
+    }
+    cancelShot();
+    window.speechSynthesis?.cancel();
+  }
   if (action === "home") state.screen = "start";
   if (action === "setup") {
     state.specialMode = null;
@@ -694,6 +874,12 @@ function handleAction(action) {
   }
   if (action === "trophies") state.screen = "trophies";
   if (action === "championships") state.screen = "championships";
+  if (action === "curriculum") { state.screen = "curriculum"; state.mode = SUBJECTS.find((s) => s.id === state.mode)?.id || SUBJECTS.find((s) => s.modes.includes(state.mode))?.id || "math"; }
+  if (action === "history") state.screen = "history";
+  if (action === "resume") { resumeMatch(); return; }
+  if (action === "speak") { speakQuestion(); return; }
+  if (action === "export") { exportProgress(); return; }
+  if (action === "import") { document.querySelector("#backup-file").click(); return; }
   if (action === "weakness") {
     startWeaknessTraining();
     return;
@@ -716,6 +902,7 @@ function handleAction(action) {
 }
 
 function startGame() {
+  cancelShot();
   state.currentRound = 0;
   state.score = 0;
   state.goals = 0;
@@ -728,6 +915,7 @@ function startGame() {
   state.selectedAnswer = null;
   state.isLocked = false;
   state.shot = "";
+  state.phase = "ready";
   state.newRewards = [];
   state.usedQuestionKeys = [];
   const selectedFocusSkill = state.focusSkill;
@@ -737,14 +925,23 @@ function startGame() {
     state.commentary = `Trénink slabin: ${skillById(state.focusSkill).title}. Lami ti kryje záda.`;
   }
   state.questions = prepareMatchQuestions(state.mode, state.difficulty, state.matchLength);
+  if (!state.questions.length) {
+    state.screen = "setup";
+    state.topic = "all";
+    notice = "Vyber prosím jiné téma tréninku.";
+    render(); return;
+  }
+  state.matchLength = state.questions.length;
   state.question = state.questions[0];
   state.screen = "match";
+  checkpointMatch();
   render();
 }
 
 function startWeaknessTraining() {
   const weakSkill = weakestSkill();
   state.mode = weakSkill.mode;
+  state.topic = "all";
   state.difficulty = "medium";
   state.matchLength = 5;
   state.focusSkill = weakSkill.id;
@@ -757,10 +954,12 @@ function startDailyChallenge() {
   const challenge = getDailyChallenge();
   if (challenge.done) return;
   state.mode = challenge.mode;
+  state.topic = "all";
   state.difficulty = challenge.difficulty;
   state.matchLength = 5;
   state.focusSkill = null;
   state.specialMode = "daily";
+  state.challengeKey = challenge.key;
   state.commentary = challenge.title;
   startGame();
 }
@@ -768,6 +967,7 @@ function startDailyChallenge() {
 function startChampionship(skillId) {
   const skill = skillById(skillId);
   state.mode = skill.mode;
+  state.topic = "all";
   state.difficulty = "medium";
   state.matchLength = 5;
   state.focusSkill = skill.id;
@@ -777,31 +977,35 @@ function startChampionship(skillId) {
 }
 
 function generateQuestion(mode, difficulty) {
-  const selectedMode = mode === "mix" ? randomItem(["addition", "subtraction", "multiplication", "wordProblems", "geometry", "english", "czech", "science"]) : mode;
-  if (selectedMode === "addition") return generateAdditionModeQuestion(difficulty);
-  if (selectedMode === "subtraction") return generateSubtractionModeQuestion(difficulty);
-  if (selectedMode === "multiplication") return generateMultiplicationModeQuestion(difficulty);
-  if (selectedMode === "wordProblems") return generateWordProblemModeQuestion(difficulty);
-  if (selectedMode === "geometry") return generateGeometry(difficulty);
-  if (selectedMode === "english") return generateEnglish(difficulty);
-  if (selectedMode === "czech") return generateCzech(difficulty);
-  return generateScience(difficulty);
+  const eligible = topicsFor(mode).filter((topic) => state.topic === "all" ? !topic.extra : topic.id === state.topic);
+  return window.LamiCurriculum.generate(randomItem(eligible), difficulty);
 }
 
 function prepareMatchQuestions(mode, difficulty, matchLength) {
-  const questions = [];
-  let guard = 0;
-  while (questions.length < matchLength && guard < 120) {
-    const question = generateQuestion(mode, difficulty);
-    const key = questionKey(question);
-    if (!state.usedQuestionKeys.includes(key)) {
-      state.usedQuestionKeys.push(key);
-      questions.push(question);
+  const eligible = topicsFor(mode).filter((topic) => state.topic === "all" ? !topic.extra : topic.id === state.topic);
+  const recent = state.progress.recentQuestions;
+  const candidates = [];
+  for (const topic of eligible) {
+    if (topic.generate) {
+      for (let i = 0; i < matchLength * 8; i++) candidates.push(window.LamiCurriculum.generate(topic, difficulty));
+    } else {
+      for (const question of topic.questions) candidates.push({ ...question, options: [...question.options], category: topic.mode, topic: topic.id, topicTitle: topic.title, grade: topic.grade, difficulty });
     }
-    guard += 1;
   }
-  while (questions.length < matchLength) questions.push(generateQuestion(mode, difficulty));
-  return questions;
+  const unique = [...new Map(candidates.map((question) => [questionKey(question), question])).values()];
+  const ordered = shuffle(unique).sort((a, b) => Number(recent.includes(questionKey(a))) - Number(recent.includes(questionKey(b))));
+  const result = [];
+  // Rotate topics so a broad match does not get swallowed by the largest question bank.
+  const topicOrder = shuffle(eligible.map((topic) => topic.id));
+  for (let round = 0; result.length < Math.min(matchLength, ordered.length); round++) {
+    const topicId = topicOrder[round % topicOrder.length];
+    const available = ordered.find((question) => question.topic === topicId && !state.usedQuestionKeys.includes(questionKey(question)))
+      || ordered.find((question) => !state.usedQuestionKeys.includes(questionKey(question)));
+    if (!available) break;
+    state.usedQuestionKeys.push(questionKey(available));
+    result.push({ ...available, options: shuffle(available.options) });
+  }
+  return result;
 }
 
 function generateAdditionModeQuestion(difficulty) {
@@ -1069,13 +1273,19 @@ function generateCzech(difficulty) {
 }
 
 function checkAnswer(answer) {
-  if (state.isLocked) return;
+  if (state.screen !== "match" || state.isLocked) return;
   const correct = sameAnswer(answer, state.question.correctAnswer);
   state.isLocked = true;
   state.selectedAnswer = answer;
   state.shot = correct ? "goal-shot" : "save-shot";
+  state.phase = "shooting";
   updateScore(correct);
   updateSkillProgress(state.question.category, correct);
+  const topicStats = state.progress.topicStats[state.question.topic] || { correct: 0, total: 0 };
+  topicStats.total++;
+  if (correct) topicStats.correct++;
+  state.progress.topicStats[state.question.topic] = topicStats;
+  state.progress.recentQuestions = [...state.progress.recentQuestions.filter((key) => key !== questionKey(state.question)), questionKey(state.question)].slice(-80);
   state.feedback = correct ? {
     type: "success",
     title: "Góóól!",
@@ -1092,7 +1302,9 @@ function checkAnswer(answer) {
     message: state.question.explanation
   };
   state.commentary = pickCommentary(correct ? "goal" : "save");
+  checkpointMatch();
   render();
+  playShot(correct);
 }
 
 function updateScore(correct) {
@@ -1113,6 +1325,8 @@ function updateScore(correct) {
 }
 
 function nextRound() {
+  if (state.screen !== "match" || state.phase !== "resolved") return;
+  cancelShot();
   state.currentRound += 1;
   if (state.currentRound >= state.matchLength) {
     endMatch();
@@ -1123,17 +1337,31 @@ function nextRound() {
   state.selectedAnswer = null;
   state.isLocked = false;
   state.shot = "";
+  state.phase = "ready";
   state.commentary = pickCommentary("next");
+  checkpointMatch();
   render();
+  document.querySelector(".question")?.focus({ preventScroll: true });
 }
 
 function endMatch() {
+  if (state.screen !== "match") return;
   state.score += 50;
   state.stars = calculateStars();
   state.progress.totalGoals += state.goals;
   state.progress.totalStars += state.stars;
   state.progress.xp += state.score;
   state.progress.bestStreak = Math.max(state.progress.bestStreak, state.bestStreak);
+  state.progress.academy.goals += state.goals;
+  state.progress.academy.stars += state.stars;
+  state.progress.academy.matches += 1;
+  const subjects = state.questions.map((question) => SUBJECTS.find((subject) => subject.modes.includes(question.category))?.id).filter(Boolean);
+  state.progress.academy.subjects = [...new Set([...state.progress.academy.subjects, ...subjects])];
+  state.progress.history.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, date: new Date().toISOString(), grade: state.grade,
+    mode: state.mode, topic: state.topic, topicTitle: state.topic !== "all" ? state.question.topicTitle : modeTitle(state.mode),
+    goals: state.goals, length: state.matchLength, score: state.score, stars: state.stars });
+  state.progress.history = state.progress.history.slice(-100);
+  state.progress.activeMatch = null;
   if (state.mode === "english") state.progress.englishMatches += 1;
   if (state.mode === "czech") state.progress.czechMatches += 1;
   completeSpecialModes();
@@ -1148,16 +1376,18 @@ function completeSpecialModes() {
   if (state.specialMode === "daily") {
     const challenge = getDailyChallenge();
     state.progress.dailyChallenge = {
-      key: challenge.key,
+      key: state.challengeKey || challenge.key,
       done: true,
       stars: state.stars
     };
+    state.progress.dailyCompletions[state.challengeKey || challenge.key] = true;
   }
   if (state.specialMode === "championship" && state.focusSkill) {
-    const current = state.progress.championships[state.focusSkill] || { bestStars: 0, played: 0 };
+    const key = `${state.grade}:${state.focusSkill}`;
+    const current = state.progress.championships[key] || { bestStars: 0, played: 0 };
     current.played += 1;
     current.bestStars = Math.max(current.bestStars, state.stars);
-    state.progress.championships[state.focusSkill] = current;
+    state.progress.championships[key] = current;
   }
 }
 
@@ -1185,6 +1415,11 @@ function updateSkillProgress(category, correct) {
   current.total += 1;
   if (correct) current.correct += 1;
   state.progress.skills[skill.id] = current;
+  const key = `${state.grade}:${skill.id}`;
+  const gradeStats = state.progress.gradeSkills[key] || { correct: 0, total: 0 };
+  gradeStats.total++;
+  if (correct) gradeStats.correct++;
+  state.progress.gradeSkills[key] = gradeStats;
 }
 
 function skillForCategory(category) {
@@ -1196,7 +1431,7 @@ function skillById(id) {
 }
 
 function skillStats(skillId) {
-  const stats = state.progress.skills[skillId] || { correct: 0, total: 0 };
+  const stats = state.progress.gradeSkills[`${state.grade}:${skillId}`] || { correct: 0, total: 0 };
   const percent = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
   const label = stats.total === 0 ? "čeká na první střelu" : percent >= 80 ? "forma jako kapitán" : percent >= 55 ? "dobrý trénink" : "chce to pár střel";
   return { ...stats, percent, label };
@@ -1217,7 +1452,7 @@ function isShirtUnlocked(shirt) {
 }
 
 function isCelebrationUnlocked(celebration) {
-  return state.progress.totalGoals >= celebration.minGoals;
+  return celebration.academyGoals ? state.progress.academy.goals >= celebration.academyGoals : state.progress.totalGoals >= celebration.minGoals;
 }
 
 function currentShirt() {
@@ -1241,12 +1476,21 @@ function playerShirtStyle() {
 }
 
 function currentStadiumIndex() {
-  return STADIUMS.reduce((best, stadium, index) => state.progress.totalStars >= stadium.stars ? index : best, 0);
+  const selected = state.progress.selectedStadium;
+  if (Number.isInteger(selected) && STADIUMS[selected] && isStadiumUnlocked(STADIUMS[selected])) return selected;
+  return STADIUMS.reduce((best, stadium, index) => isStadiumUnlocked(stadium) ? index : best, 0);
 }
 
+function isStadiumUnlocked(stadium) {
+  return stadium.academyStars ? state.progress.academy.stars >= stadium.academyStars : state.progress.totalStars >= stadium.stars;
+}
+
+function currentStadium() { return STADIUMS[currentStadiumIndex()]; }
+
 function getDailyChallenge() {
-  const key = currentDateKey();
-  const mode = SKILLS[key.split("-").reduce((sum, part) => sum + Number(part), 0) % SKILLS.length].mode;
+  const date = currentDateKey();
+  const key = `${date}:${state.grade}`;
+  const mode = SUBJECTS[date.split("-").reduce((sum, part) => sum + Number(part), 0) % 8].id;
   const title = `Denní výzva: 5 střel - ${modeTitle(mode)}`;
   return {
     key,
@@ -1254,7 +1498,7 @@ function getDailyChallenge() {
     note: "Krátký dnešní trénink bez spěchu.",
     mode,
     difficulty: "medium",
-    done: state.progress.dailyChallenge?.key === key && state.progress.dailyChallenge?.done
+    done: Boolean(state.progress.dailyCompletions[key] || (state.progress.dailyChallenge?.key === key && state.progress.dailyChallenge?.done))
   };
 }
 
@@ -1271,14 +1515,13 @@ function weeklyCompletedCount(progress = state.progress) {
 }
 
 function currentDateKey() {
-  return new Date().toISOString().slice(0, 10);
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 }
 
 function currentWeekKey() {
-  const date = new Date();
-  const firstDay = new Date(date.getFullYear(), 0, 1);
-  const dayOffset = Math.floor((date - firstDay) / 86400000);
-  return `${date.getFullYear()}-${Math.ceil((dayOffset + firstDay.getDay() + 1) / 7)}`;
+  const date = new Date(`${currentDateKey()}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+  return date.toISOString().slice(0, 10);
 }
 
 function specialResultMarkup() {
@@ -1329,7 +1572,7 @@ function modeTitle(mode) {
 }
 
 function questionKey(question) {
-  return `${question.category}:${question.question}:${question.correctAnswer}`;
+  return `${question.topic || question.category}:${question.passage || ""}:${question.question}:${question.correctAnswer}`;
 }
 
 function endMessage() {
@@ -1349,12 +1592,7 @@ function numberOptions(correct, difficulty) {
 }
 
 function textOptions(correct, pool, fallbackPool = []) {
-  const values = new Set([correct]);
-  const uniquePool = [...new Set(pool)].filter(Boolean);
-  const uniqueFallbackPool = [...new Set(fallbackPool)].filter(Boolean);
-  while (values.size < Math.min(4, uniquePool.length)) values.add(randomItem(uniquePool));
-  while (values.size < 4 && uniqueFallbackPool.length > 0) values.add(randomItem(uniqueFallbackPool));
-  return shuffle([...values]);
+  return shuffle([correct, ...shuffle([...new Set([...pool, ...fallbackPool])].filter((value) => value && value !== correct)).slice(0, 3)]);
 }
 
 function randomItem(items) {
@@ -1373,7 +1611,11 @@ function shuffle(items) {
 }
 
 function escapeAttr(value) {
-  return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  return escapeHtml(value).replaceAll('"', "&quot;");
+}
+
+function escapeHtml(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
 function parseAnswer(value) {
@@ -1389,4 +1631,149 @@ function capitalize(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+function completeActivity(id) {
+  const topic = window.LamiCurriculum.topics.find((t) => t.id === id && t.activity);
+  if (!topic) return;
+  const key = `${currentDateKey()}:${id}`;
+  if (state.progress.activityLog[key]) return;
+  state.progress.activityLog[key] = true;
+  state.progress.academy.activities++;
+  state.newRewards = unlockRewards();
+  saveProgress();
+  notice = "Vyzkoušeno! Tvoření a pohyb patří do tréninku taky.";
+  render();
+}
+
+function exportProgress() {
+  const file = new Blob([JSON.stringify({ format: "lami-backup", version: 2, exportedAt: new Date().toISOString(), progress: state.progress }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `vojta-zaloha-${currentDateKey()}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const MATCH_FIELDS = ["mode", "grade", "topic", "difficulty", "matchLength", "focusSkill", "specialMode", "challengeKey", "selectedKeeper", "currentRound", "questions", "selectedAnswer", "isLocked", "score", "goals", "correct", "wrong", "streak", "bestStreak", "feedback", "commentary", "phase", "shot"];
+
+function checkpointMatch() {
+  if (state.screen !== "match") return;
+  state.progress.activeMatch = Object.fromEntries(MATCH_FIELDS.map((key) => [key, state[key]]));
+  saveProgress();
+}
+
+function resumeMatch() {
+  const match = state.progress.activeMatch;
+  const valid = match && [2, 3].includes(match.grade) && Number.isInteger(match.currentRound) && match.currentRound >= 0 && match.currentRound < match.questions.length
+    && match.matchLength === match.questions.length && match.questions.every((question) => question && typeof question.question === "string" && Array.isArray(question.options)
+      && question.options.length >= 2 && question.options.length <= 4 && question.options.some((option) => sameAnswer(option, question.correctAnswer))
+      && window.LamiCurriculum.topics.some((topic) => topic.id === question.topic && topic.grade === match.grade));
+  if (!valid) {
+    state.progress.activeMatch = null;
+    saveProgress();
+    notice = "Rozehraný zápas nelze obnovit. Získané výsledky zůstaly uložené.";
+    render();
+    return;
+  }
+  cancelShot();
+  for (const key of MATCH_FIELDS) state[key] = match[key];
+  state.question = state.questions[state.currentRound];
+  state.screen = "match";
+  state.phase = state.isLocked ? "resolved" : "ready";
+  state.shot = "";
+  state.newRewards = [];
+  state.progress.grade = state.grade;
+  saveProgress();
+  render();
+}
+
+function cancelShot() {
+  clearTimeout(shotTimer);
+  shotTimer = null;
+  if (shotAnimation) shotAnimation.cancel();
+  shotAnimation = null;
+}
+
+function playShot(correct) {
+  const field = document.querySelector(".match-layout .field");
+  if (!field) return;
+  if (innerWidth < 781) field.scrollIntoView({ block: "start", behavior: "instant" });
+  const ball = field.querySelector(".ball"), goal = field.querySelector(".goal"), keeper = field.querySelector(".keeper");
+  const ballRect = ball.getBoundingClientRect(), goalRect = goal.getBoundingClientRect(), keeperRect = keeper.getBoundingClientRect();
+  const startX = ballRect.left + ballRect.width / 2, startY = ballRect.top + ballRect.height / 2;
+  const targetX = correct ? goalRect.left + goalRect.width * 0.79 : keeperRect.left + keeperRect.width / 2 + goalRect.width * 0.14;
+  const targetY = correct ? goalRect.top + goalRect.height * 0.48 : keeperRect.top + keeperRect.height * 0.51;
+  const dx = targetX - startX, dy = targetY - startY;
+  const calm = state.progress.settings.reducedMotion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = calm ? 100 : 950;
+  shotAnimation = ball.animate([
+    { transform: "translate(0,0) scale(1) rotate(0deg)", offset: 0 },
+    { transform: `translate(${dx * 0.33}px,${dy * 0.55 - 35}px) scale(.82) rotate(150deg)`, offset: .35 },
+    { transform: `translate(${dx * 0.74}px,${dy - 18}px) scale(.6) rotate(320deg)`, offset: .73 },
+    { transform: `translate(${dx}px,${dy}px) scale(.48) rotate(460deg)`, offset: 1 }
+  ], { duration, easing: "cubic-bezier(.24,.4,.38,1)", fill: "forwards" });
+  keeper.animate([
+    { transform: "translateX(-50%) rotate(0deg)", offset: 0 },
+    { transform: `translateX(calc(-50% + ${correct ? -goalRect.width * .21 : goalRect.width * .14}px)) translateY(-8px) rotate(${correct ? -40 : 22}deg)`, offset: .75 },
+    { transform: `translateX(calc(-50% + ${correct ? -goalRect.width * .21 : goalRect.width * .14}px)) rotate(${correct ? -32 : 12}deg)`, offset: 1 }
+  ], { duration, delay: calm ? 0 : 140, fill: "forwards" });
+  const finish = () => {
+    if (state.screen !== "match" || state.phase !== "shooting") return;
+    state.phase = "resolved";
+    field.classList.add("shot-resolved");
+    checkpointMatch();
+    const feedback = document.querySelector(".feedback-slot");
+    feedback.innerHTML = feedbackMarkup();
+    document.querySelectorAll("[data-answer]").forEach((button) => {
+      if (sameAnswer(button.dataset.answer, state.question.correctAnswer)) button.classList.add("correct");
+      else if (sameAnswer(button.dataset.answer, state.selectedAnswer)) button.classList.add("wrong");
+    });
+    const next = document.createElement("button");
+    next.className = "primary-button";
+    next.dataset.action = "next";
+    next.innerHTML = `${state.currentRound + 1 === state.matchLength ? "Výsledek zápasu" : "Další střela"} ${icon("arrow-right")}`;
+    next.addEventListener("click", nextRound);
+    document.querySelector(".match-actions").prepend(next);
+    window.lucide?.createIcons();
+    if (state.progress.settings.sound) playTone(correct);
+  };
+  shotAnimation.finished.then(finish).catch(() => {});
+  shotTimer = setTimeout(finish, duration + 250);
+}
+
+function playTone(correct) {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const context = new AudioContext();
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0.045, context.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + .4);
+    gain.connect(context.destination);
+    const oscillator = context.createOscillator();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(correct ? 523 : 330, context.currentTime);
+    oscillator.frequency.setValueAtTime(correct ? 784 : 392, context.currentTime + .15);
+    oscillator.connect(gain); oscillator.start(); oscillator.stop(context.currentTime + .4);
+    oscillator.onended = () => context.close();
+  } catch { /* Sound is optional on devices that do not support Web Audio. */ }
+}
+
+function speakQuestion() {
+  if (!("speechSynthesis" in window) || !state.question.speak) {
+    notice = "Tento prohlížeč nemá hlasové čtení. Můžeš pokračovat čtením věty.";
+    render(); return;
+  }
+  window.speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(state.question.speak);
+  speech.lang = "en-GB";
+  speech.rate = .8;
+  const voice = window.speechSynthesis.getVoices().find((v) => v.lang === "en-GB");
+  if (voice) speech.voice = voice;
+  speech.onerror = () => { notice = "Hlas teď není dostupný. Můžeš pokračovat čtením věty."; if (state.phase !== "shooting") render(); };
+  window.speechSynthesis.speak(speech);
+}
+
+window.addEventListener("pagehide", () => { if (state.screen === "match") checkpointMatch(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && state.screen === "match") checkpointMatch(); });
+unlockRewards();
 render();
