@@ -200,6 +200,14 @@
       isLocked: value.isLocked, phase: value.phase, shot: value.shot, feedback
     };
     for (const key of counters) result[key] = value[key];
+    // Older matches only stored totals. Keep their unknown shots neutral.
+    const attempts = value.attempts;
+    if (Array.isArray(attempts) && attempts.length === value.correct + value.wrong &&
+        attempts.every((shot) => shot === null || typeof shot === "boolean") &&
+        attempts.filter((shot) => shot === true).length <= value.correct &&
+        attempts.filter((shot) => shot === false).length <= value.wrong) {
+      result.attempts = attempts.slice();
+    }
     for (const key of ["focusSkill", "specialMode", "challengeKey"]) {
       if (value[key] !== undefined && value[key] !== null && !string(value[key])) return null;
       result[key] = value[key] === undefined ? null : value[key];

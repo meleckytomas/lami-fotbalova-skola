@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const output = '/tmp/lami-qa';
 fs.mkdirSync(output, { recursive: true });
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ttf': 'font/ttf' };
 const server = http.createServer((req, res) => {
   const name = path.join(root, decodeURIComponent(req.url.split('?')[0] === '/' ? '/index.html' : req.url.split('?')[0]));
   if (!name.startsWith(root + '/')) { res.writeHead(403).end(); return; }
@@ -60,6 +60,7 @@ const server = http.createServer((req, res) => {
     await page.reload();
     await page.locator('[data-action="resume"]').click();
     assert.equal(await page.evaluate(() => state.goals), 1);
+    assert.equal(await page.locator('.attempts .scored').count(), 1);
     assert.equal(await page.evaluate(() => state.isLocked), true);
     await page.locator('[data-action="next"]').click();
     const wrong = await page.evaluate(() => state.question.options.find((v) => !sameAnswer(v, state.question.correctAnswer)));
@@ -67,6 +68,7 @@ const server = http.createServer((req, res) => {
     await page.waitForFunction(() => state.phase === 'resolved');
     assert.equal(await page.locator('.field').getAttribute('class').then((v) => v.includes('save-shot')), true);
     await page.screenshot({ path: `${output}/saved-shot-desktop.png`, fullPage: true });
+    assert.equal(await page.locator('.attempts .caught').count(), 1);
     while (await page.evaluate(() => state.screen === 'match')) {
       if (await page.evaluate(() => state.phase === 'ready')) {
         const answer = await page.evaluate(() => String(state.question.correctAnswer));
@@ -77,6 +79,8 @@ const server = http.createServer((req, res) => {
     }
     assert.equal(await page.evaluate(() => state.progress.totalGoals), 325);
     assert.equal(await page.evaluate(() => state.progress.academy.goals), 4);
+    assert.equal(await page.locator('.result .scored').count(), 4);
+    await page.screenshot({ path: `${output}/result.png`, fullPage: true, animations: 'disabled' });
     await page.reload();
     assert.equal(await page.evaluate(() => state.progress.totalGoals), 325);
     assert.equal(await page.evaluate(() => state.progress.history.length), 1);
@@ -133,6 +137,9 @@ const server = http.createServer((req, res) => {
       for (const screen of ['home', 'setup', 'curriculum', 'trophies', 'history']) {
         await page.locator(`[data-action="${screen}"]`).first().click();
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${screen} overflow at ${width}`);
+        assert(await page.locator('nav button, .score-pill, .kickoff, .subject-button:visible').evaluateAll(nodes =>
+          nodes.every(node => node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth)
+        ), `${screen} off-screen control at ${width}`);
         await page.screenshot({ path: `${output}/${screen}-${width}.png`, fullPage: true });
       }
     }

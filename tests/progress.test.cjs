@@ -481,6 +481,18 @@ test("activeMatch preserves a complete ready snapshot up to ten questions", () =
   assert.equal(api.merge({}, normalized).activeMatch, null);
 });
 
+test("shot history keeps goals, saves and unknown legacy shots without invalidating old scores", () => {
+  const { api } = setup();
+  const match = answeredCheckpoint({ currentRound: 2, correct: 2, goals: 2, wrong: 1, attempts: [null, false, true] });
+  const read = (attempts) => api.parseBackup(envelope({ version: 2, activeMatch: { ...match, attempts } })).activeMatch;
+  assert.deepEqual(plain(read(match.attempts)), match);
+  for (const invalid of [undefined, [true], [true, true, true], ["no", false, true]]) {
+    const restored = read(invalid);
+    assert.equal(restored.attempts, undefined);
+    assert.equal(restored.goals, 2);
+  }
+});
+
 test("full app checkpoint preserves Unicode reading, speech, columns, tables, and number lines", () => {
   const { api } = setup();
   const questions = [
